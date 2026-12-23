@@ -35,7 +35,7 @@ jobs:
           APK=$(ls in/blackbox-clean-*.apk | tail -1)
           echo "apk=$APK"
           cp "$APK" work.apk
-          zip -d work.apk 'META-INF/*' > /dev/null 2>&1 || true
+          zip -d work.apk 'META-INF/*' > /dev/null 2>&1 || { echo "::warning::zip -d META-INF 无条目可删（继续，后续签名校验为门禁）"; }
           "$BT/zipalign" -p -f 4 work.apk aligned.apk
           "$BT/apksigner" sign --ks ci/bb.jks --ks-pass pass:bbpass12 --key-pass pass:bbpass12 \
             --ks-key-alias bb --out blackbox-clean-signed.apk aligned.apk
