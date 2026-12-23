@@ -41,8 +41,9 @@ jobs:
       - name: clone
         run: |
           git clone --depth 1 https://github.com/ALEX5402/NewBlackbox.git upstream
+          # licenses best-effort（C类合理容错）；装包失败必须红
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.13846066" "platforms;android-36" > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;29.0.13846066" "platforms;android-36" || { echo "::error::sdkmanager 装包失败"; exit 1; }
 
       - name: patch
         run: |
